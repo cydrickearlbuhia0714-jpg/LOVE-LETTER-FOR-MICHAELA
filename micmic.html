@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>For Michaela 💘</title>
+
+<style>
+    body {
+        font-family: 'Georgia', serif;
+        background: linear-gradient(135deg, #ffb6c1, #ffe4e1);
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        min-height: 100vh;
+        margin: 0;
+        overflow-x: hidden;
+    }
+
+    .container {
+        background: white;
+        padding: 22px;
+        border-radius: 15px;
+        box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+        width: 94%;
+        max-width: 460px;
+        text-align: center;
+    }
+
+    h1, h2 {
+        color: #d6336c;
+        font-size: clamp(1.3rem, 5vw, 1.7rem);
+    }
+
+    .from {
+        font-size: 0.9rem;
+        letter-spacing: 2px;
+        color: #a60095;
+        margin-bottom: 10px;
+    }
+
+    button {
+        padding: 14px 26px;
+        margin: 10px;
+        font-size: 16px;
+        border: none;
+        border-radius: 30px;
+        cursor: pointer;
+        background: #ff4d6d;
+        color: white;
+        width: 80%;
+        max-width: 260px;
+    }
+
+    .hidden {
+        display: none;
+    }
+
+    /* Envelope (larger) */
+    .envelope {
+        width: 80vw;
+        max-width: 300px;
+        height: 55vw;
+        max-height: 200px;
+        background: #ff6f91;
+        margin: 25px auto;
+        position: relative;
+        border-radius: 0 0 14px 14px;
+        cursor: pointer;
+        overflow: hidden;
+    }
+
+    .flap {
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background: #ff4d6d;
+        clip-path: polygon(0 0, 100% 0, 50% 60%);
+        transform-origin: top;
+        z-index: 3;
+    }
+
+    /* Bigger scrollable paper */
+    .paper {
+        position: absolute;
+        bottom: -95%;
+        left: 5%;
+        width: 90%;
+        height: 90%;
+        background: #fffdf7;
+        border-radius: 8px;
+        box-shadow: 0 4px 10px rgba(0,0,0,0.25);
+        padding: 16px;
+        font-size: clamp(0.85rem, 3.6vw, 1rem);
+        line-height: 1.65;
+        overflow-y: auto;
+        z-index: 2;
+        -webkit-overflow-scrolling: touch;
+        text-align: left;
+    }
+
+    .paper::-webkit-scrollbar {
+        width: 4px;
+    }
+
+    .paper::-webkit-scrollbar-thumb {
+        background: #ffb6c1;
+        border-radius: 5px;
+    }
+
+    /* Floating hearts */
+    .heart {
+        position: fixed;
+        bottom: 0;
+        color: red;
+        animation: floatUp 4s linear forwards;
+        pointer-events: none;
+        z-index: 999;
+    }
+
+    @keyframes floatUp {
+        from { transform: translateY(0); opacity: 1; }
+        to { transform: translateY(-60vh); opacity: 0; }
+    }
+</style>
+</head>
+
+<body>
+
+<div class="container">
+    <div id="question">
+        <div class="from">FROM CEDY💌</div>
+        <h1>FOR MICHAELA,<br>ARE YOU MICHAELA?</h1>
+        <button onclick="yesClicked()">Yes</button>
+        <button onclick="alert('This message is only for Michaela 💖')">No</button>
+    </div>
+
+    <div id="envelopeSection" class="hidden">
+        <h2>Tap to open 💌</h2>
+        <div class="envelope" onclick="openEnvelope()">
+            <div id="flap" class="flap"></div>
+
+            <div id="paper" class="paper">
+                <strong>Dear Michaela,</strong><br><br>
+
+                Meeting you is the Best that every happend to my life, I'm 
+                forever greatful that heaven sent me a Beatiful Angel like you,
+                Today is the day of LOVE, and i just want to send you this message
+                and let you know that you're the only one who made my heart beat
+                go crazy like this, never in my life have i ever experienced something
+                like this and yet you're the only one who is capable of making me inlove
+                so crazy.<br><br>
+
+                You bring smile into my faca without even trying. Your presence
+                makes things feel lighter, calmer, and somehow more
+                meaningful. The way you smile, the way you laugh, and the way
+                you love makes me think everyday that I'm the luckiest man alive.<br><br>
+
+                This isn’t meant to ask for anything. It’s simply a reminder
+                that you are appreciated, admired, and thought of with real
+                affection. And with that beauty, you deserve all the compliments.<br><br>
+
+                I hope this small effort of mine coding this website just for you
+                made you smile, even just a little. That smile alone would mean everything to me
+                I LOVE YOU IN EVERY WAYS, And always remember that God brought me into this world
+                to love you and remind you that you are a SPECIAL and BEAUTYFUL creation of Him.<br><br>
+
+                <strong>Happy Valentine’s Day 💘</strong><br><br>
+
+                FROM CEDY WHO LOVES YOU 3000💖💘 
+
+                <strong>NOTE: PLEASE CLICK THE LETTER PAPER AS MANY AND AS FAST AS YOU CAN TO SEE HOW MUCH ILOVEYOU</strong> 💖
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+function yesClicked() {
+    const q = document.getElementById("question");
+    q.style.transition = "opacity 0.8s ease, transform 0.8s ease";
+    q.style.opacity = 0;
+    q.style.transform = "scale(0.95)";
+
+    setTimeout(() => {
+        q.classList.add("hidden");
+        document.getElementById("envelopeSection").classList.remove("hidden");
+    }, 800);
+}
+
+function openEnvelope() {
+    const flap = document.getElementById("flap");
+    const paper = document.getElementById("paper");
+
+    flap.style.transition = "transform 1s ease";
+    flap.style.transform = "rotateX(180deg)";
+
+    setTimeout(() => {
+        paper.style.transition = "bottom 1.2s ease";
+        paper.style.bottom = "4%";
+        spawnHearts();
+    }, 500);
+}
+
+function spawnHearts() {
+    for (let i = 0; i < 16; i++) {
+        const heart = document.createElement("div");
+        heart.className = "heart";
+        heart.innerHTML = "❤️";
+        heart.style.left = Math.random() * 100 + "vw";
+        heart.style.fontSize = (14 + Math.random() * 18) + "px";
+        document.body.appendChild(heart);
+        setTimeout(() => heart.remove(), 4000);
+    }
+}
+</script>
+
+</body>
+</html>
